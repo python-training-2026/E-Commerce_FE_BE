@@ -1,26 +1,3 @@
-# from fastapi import FastAPI
-# from database.db import engine, Base  #Database connection engine, Parent class for all models
-# from routers.auth import router as auth_router #Import router from auth file
-# from routers import auth
-
-# app = FastAPI()
-
-# app.include_router(auth_router) #Add auth routes into FastAPI app.
-
-# app.include_router(auth.router)
-
-# @app.on_event("startup") #Run function automatically when server starts.
-# async def startup(): #Async startup function.
-
-#     async with engine.begin() as conn:
-#         await conn.run_sync(Base.metadata.create_all) #Create all tables automatically.
-
-# @app.get("/")
-# async def home():
-#     return {"message": "FastAPI PostgreSQL Project"}
-
-
-
 from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -28,6 +5,13 @@ from fastapi.templating import Jinja2Templates
 from database.db import engine, Base
 from routers.auth import router as auth_router
 from routers.product import router as product_router
+
+from routers.cart import router as cart_router
+from routers.order import router as order_router
+from routers.payment import router as payment_router
+
+from models.cart import Cart
+from models.cart_item import CartItem
 
 ########################
 ## for image purpose
@@ -40,6 +24,11 @@ app = FastAPI()
 
 app.include_router(product_router)
 app.include_router(auth_router)
+
+        
+app.include_router(cart_router)
+app.include_router(order_router)
+app.include_router(payment_router)
 
 templates = Jinja2Templates(directory="templates")
 app.mount("/static", StaticFiles(directory="static"), name="static")
